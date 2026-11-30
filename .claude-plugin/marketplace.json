@@ -100,6 +100,19 @@
         "planning",
         "status"
       ]
+    },
+    {
+      "name": "haiku-swarm",
+      "source": "./plugins/haiku-swarm",
+      "description": "Skill: decide whether parallel Haiku workers fit a task, then run them against a verifier you build first.",
+      "version": "0.5.0",
+      "category": "workflow",
+      "keywords": [
+        "skills",
+        "workflow",
+        "subagents",
+        "orchestration"
+      ]
     }
   ]
 }

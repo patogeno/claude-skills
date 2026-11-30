@@ -17,6 +17,7 @@ Each plugin installs on its own, so you take only what you want.
 | `context-audit` | skill | `/context-audit` | Prune `CLAUDE.md`, `AGENTS.md` and auto memory of stale, duplicated and derivable entries. |
 | `retro` | skill | `/retro` | Turn a session's mistakes and corrections into rules, memories, skill fixes or automation. |
 | `plan-status` | skill | `/plan-status` | Read-only report of where the work stands, checking the plan against git. |
+| `haiku-swarm` | skill | `/haiku-swarm` | Decide whether parallel Haiku workers fit a task, then run them against a verifier built first. |
 
 ## Install
 
@@ -31,6 +32,7 @@ In Claude Code, add the marketplace once, then install any of the plugins:
 /plugin install context-audit@patogeno-claude-skills
 /plugin install retro@patogeno-claude-skills
 /plugin install plan-status@patogeno-claude-skills
+/plugin install haiku-swarm@patogeno-claude-skills
 ```
 
 Update later with:
@@ -118,6 +120,10 @@ The `compact` plugin also enables two hooks (`plugins/compact/hooks/hooks.json`,
 ## `plan-status`
 
 `/plan-status` when you come back to a project. It reads the plan, any handoff file and git (branch, uncommitted work, unmerged branches, stashes) and reports what is done, in progress and next. It also flags tasks that look done but aren't ticked, and ticked tasks with no evidence. It is read-only.
+
+## `haiku-swarm`
+
+`/haiku-swarm` when a task is many independent items, or one problem with an automatic checker, and cheap parallel workers might do it for less. It first decides whether a swarm fits at all, and often it does not. If it does, it writes and tests the verifier before any worker runs, probes with about five Haiku workers, and scales only when the probe supports it. It runs the verifier itself on every candidate and reports what was verified and what was only judged.
 
 ## Conventions for skills in this repo
 
